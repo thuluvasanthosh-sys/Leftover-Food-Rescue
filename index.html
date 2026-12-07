@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Leftover Food Rescue — Smart food surplus redistribution platform connecting Users, automated System matching, and Admin safety governance to eliminate food waste." />
+  <title>Leftover Food Rescue | Smart Surplus Redistribution Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main-workspace">Skip to main workspace</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Leftover Food Rescue Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Leftover Food Rescue</strong>
+          <small>Smart Surplus Network</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#actors" class="nav-link">3-Actor Model</a>
+        <a href="#main-workspace" class="nav-link">Live Workspace</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="system-pulse" title="Automated System Engine Status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="pulse-label">System Live</span>
+        </div>
+
+        <div class="role-switcher" role="tablist" aria-label="Switch active character">
+          <button type="button" class="role-btn active" data-role="user" role="tab" aria-selected="true">
+            User
+          </button>
+          <button type="button" class="role-btn" data-role="system" role="tab" aria-selected="false">
+            System
+          </button>
+          <button type="button" class="role-btn" data-role="admin" role="tab" aria-selected="false">
+            Admin
+          </button>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#overview" class="mobile-nav-link">Overview &amp; Impact</a>
+        <a href="#actors" class="mobile-nav-link">User, System &amp; Admin Roles</a>
+        <a href="#main-workspace" class="mobile-nav-link">Interactive Workspace</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Overview Section -->
+    <section class="hero" id="overview">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-badge">
+            <span>UN SDG 2 &amp; SDG 12 Initiative</span>
+            <span class="badge-sep">•</span>
+            <span>Real-Time Food Recovery</span>
+          </div>
+          <h1>Turn Surplus Food Into <span class="text-gradient">Community Meals</span></h1>
+          <p class="hero-lead">
+            A technology-driven food rescue platform uniting <strong>Users</strong> (donors &amp; NGOs),
+            an intelligent <strong>System</strong> engine (expiry tracking &amp; smart matching), and
+            <strong>Admin</strong> governance to stop edible food from reaching landfills.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-jump-role="user" data-jump-tab="donate">
+              + Donate Surplus Food
+            </button>
+            <button type="button" class="btn btn-secondary" data-jump-role="user" data-jump-tab="browse">
+              Browse Live Listings
+            </button>
+            <button type="button" class="btn btn-ghost" data-jump-role="system">
+              Inspect System Engine &rarr;
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-impact-card" aria-label="Live Platform Impact Metrics">
+          <div class="impact-card-header">
+            <h2>Live Impact Telemetry</h2>
+            <span class="pill pill-green">Real-time</span>
+          </div>
+          <div class="impact-stats-grid">
+            <div class="impact-stat">
+              <span class="stat-value" id="heroMealsRescued">0</span>
+              <span class="stat-label">Meals Rescued</span>
+            </div>
+            <div class="impact-stat">
+              <span class="stat-value" id="heroCo2Saved">0 kg</span>
+              <span class="stat-label">CO₂e Prevented</span>
+            </div>
+            <div class="impact-stat">
+              <span class="stat-value" id="heroActiveListings">0</span>
+              <span class="stat-label">Active Surplus Posts</span>
+            </div>
+            <div class="impact-stat">
+              <span class="stat-value" id="heroMatchRate">0%</span>
+              <span class="stat-label">Auto-Match Efficiency</span>
+            </div>
+          </div>
+          <div class="impact-progress-wrap">
+            <div class="impact-progress-labels">
+              <span>Monthly Campus &amp; City Goal</span>
+              <strong id="heroGoalPct">0%</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="heroGoalBar" style="width: 0%"></div>
+            </div>
+            <p class="impact-footnote">Every rescued meal prevents ~2.5 kg of CO₂ equivalent emissions.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3 Characters Architecture Section -->
+    <section class="actors-section" id="actors">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Tri-Actor Architecture</span>
+          <h2>Three Characters Working Together to Eliminate Waste</h2>
+          <p>Select any character below or use the top switcher to test its live workflow.</p>
+        </div>
+
+        <div class="actors-grid">
+          <article class="actor-card actor-user" data-select-role="user" tabindex="0">
+            <div class="actor-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div class="actor-meta">
+              <span class="actor-tag">Character 1</span>
+              <h3>User (Donor &amp; Receiver)</h3>
+            </div>
+            <p>Restaurants, hostels, and event hosts post surplus food with freshness windows; NGOs and volunteers filter, claim, and verify pickups using OTP codes.</p>
+            <ul class="actor-features">
+              <li>Post surplus meals with safety checklist</li>
+              <li>Real-time dietary &amp; urgency filtering</li>
+              <li>One-click claim &amp; pickup verification</li>
+            </ul>
+            <span class="actor-cta">Open User Portal &rarr;</span>
+          </article>
+
+          <article class="actor-card actor-system" data-select-role="system" tabindex="0">
+            <div class="actor-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M15 2v2"></path><path d="M15 20v2"></path>
+                <path d="M2 15h2"></path><path d="M2 9h2"></path>
+                <path d="M20 15h2"></path><path d="M20 9h2"></path>
+                <path d="M9 2v2"></path><path d="M9 20v2"></path>
+              </svg>
+            </div>
+            <div class="actor-meta">
+              <span class="actor-tag">Character 2</span>
+              <h3>System (Smart Rescue Engine)</h3>
+            </div>
+            <p>Autonomous algorithm that monitors shelf-life countdowns, prioritizes critical items, matches donations to nearby NGOs by capacity, and expires unsafe food.</p>
+            <ul class="actor-features">
+              <li>Automated expiry &amp; urgency scoring</li>
+              <li>Zone &amp; capacity smart NGO matching</li>
+              <li>Live simulation controls &amp; audit logs</li>
+            </ul>
+            <span class="actor-cta">Open System Engine &rarr;</span>
+          </article>
+
+          <article class="actor-card actor-admin" data-select-role="admin" tabindex="0">
+            <div class="actor-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <div class="actor-meta">
+              <span class="actor-tag">Character 3</span>
+              <h3>Admin (Safety &amp; Analytics)</h3>
+            </div>
+            <p>Platform moderators oversee food hygiene compliance, approve NGO partners, intervene on flagged listings, and export verified environmental impact reports.</p>
+            <ul class="actor-features">
+              <li>Food listing moderation &amp; safety flags</li>
+              <li>NGO &amp; volunteer partner verification</li>
+              <li>Category analytics &amp; CSV report export</li>
+            </ul>
+            <span class="actor-cta">Open Admin Console &rarr;</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <section class="workspace-section" id="main-workspace">
+      <div class="container">
+        <div class="workspace-banner">
+          <div>
+            <span class="workspace-badge" id="activeRoleBadge">Active Character: User</span>
+            <h2 id="activeRoleTitle">User Portal — Donate &amp; Rescue Surplus Food</h2>
+            <p id="activeRoleSubtitle">Post surplus meals from kitchens/events or claim available food for community distribution.</p>
+          </div>
+          <div class="workspace-quick-switch" aria-label="Switch character view">
+            <button type="button" class="chip-btn active" data-role="user">User View</button>
+            <button type="button" class="chip-btn" data-role="system">System View</button>
+            <button type="button" class="chip-btn" data-role="admin">Admin View</button>
+          </div>
+        </div>
+
+        <!-- ==================== 1. USER PANEL ==================== -->
+        <div id="panel-user" class="role-panel active" role="tabpanel">
+          <div class="subtabs" role="tablist" aria-label="User actions">
+            <button type="button" class="subtab-btn active" data-user-tab="browse">
+              Browse &amp; Claim Food <span class="count-pill" id="userAvailableCount">0</span>
+            </button>
+            <button type="button" class="subtab-btn" data-user-tab="donate">
+              + Donate Surplus Food
+            </button>
+            <button type="button" class="subtab-btn" data-user-tab="activity">
+              My Rescues &amp; Donations <span class="count-pill" id="userActivityCount">0</span>
+            </button>
+          </div>
+
+          <!-- User Subtab: Browse & Claim -->
+          <div id="user-tab-browse" class="user-subpanel active">
+            <div class="filter-bar">
+              <div class="search-field">
+                <label for="searchInput" class="sr-only">Search food listings</label>
+                <input type="search" id="searchInput" placeholder="Search food, donor, or pickup zone..." autocomplete="off" />
+              </div>
+              <div class="filter-controls">
+                <select id="categoryFilter" aria-label="Filter by food category">
+                  <option value="all">All Categories</option>
+                  <option value="Cooked Meals">Cooked Meals</option>
+                  <option value="Bakery &amp; Bread">Bakery &amp; Bread</option>
+                  <option value="Fresh Produce">Fresh Produce</option>
+                  <option value="Packaged">Packaged Goods</option>
+                </select>
+                <select id="dietFilter" aria-label="Filter by dietary preference">
+                  <option value="all">All Diets</option>
+                  <option value="Vegetarian">Vegetarian</option>
+                  <option value="Vegan">Vegan</option>
+                  <option value="Non-Veg">Non-Veg</option>
+                </select>
+                <select id="sortFilter" aria-label="Sort listings">
+                  <option value="urgency">Sort: Most Urgent</option>
+                  <option value="servings">Sort: Most Meals</option>
+                  <option value="newest">Sort: Newest</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="listings-grid" id="userListingsGrid"></div>
+            <div class="empty-state" id="userEmptyState" hidden>
+              <h3>No matching surplus food right now</h3>
+              <p>Try clearing your filters or switch to "Donate Surplus Food" to add a demo listing.</p>
+            </div>
+          </div>
+
+          <!-- User Subtab: Donate Food -->
+          <div id="user-tab-donate" class="user-subpanel" hidden>
+            <div class="donate-layout">
+              <form id="donateForm" class="card form-card" novalidate>
+                <div class="card-header">
+                  <h3>Post Leftover Food for Rescue</h3>
+                  <p>Listings are automatically scored by the <strong>System Engine</strong> and verified by <strong>Admin</strong> rules.</p>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="foodTitle">Food Title *</label>
+                    <input type="text" id="foodTitle" required maxlength="70" placeholder="e.g., Vegetable Pulao &amp; Raita Trays" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="donorName">Donor / Organization *</label>
+                    <input type="text" id="donorName" required maxlength="60" placeholder="e.g., Campus Hostel Mess / GreenBite Cafe" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="foodCategory">Category *</label>
+                    <select id="foodCategory" required>
+                      <option value="Cooked Meals">Cooked Meals</option>
+                      <option value="Bakery &amp; Bread">Bakery &amp; Bread</option>
+                      <option value="Fresh Produce">Fresh Produce</option>
+                      <option value="Packaged">Packaged</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="foodDiet">Dietary Type *</label>
+                    <select id="foodDiet" required>
+                      <option value="Vegetarian">Vegetarian</option>
+                      <option value="Vegan">Vegan</option>
+                      <option value="Non-Veg">Non-Veg</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="foodServings">Estimated Meals / Servings *</label>
+                    <input type="number" id="foodServings" required min="1" max="500" value="20" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="expiryHours">Safe Pickup Window (Hours) *</label>
+                    <select id="expiryHours" required>
+                      <option value="1.5">1.5 Hours (Critical Urgency)</option>
+                      <option value="3">3 Hours (High Urgency)</option>
+                      <option value="5" selected>5 Hours (Standard)</option>
+                      <option value="10">10 Hours (Chilled / Packaged)</option>
+                      <option value="24">24 Hours (Dry / Sealed)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="pickupZone">Pickup Zone *</label>
+                    <select id="pickupZone" required>
+                      <option value="North Campus">North Campus</option>
+                      <option value="Central Hub">Central Hub</option>
+                      <option value="East Market">East Market</option>
+                      <option value="South Tech Park">South Tech Park</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="pickupAddress">Pickup Address / Counter *</label>
+                    <input type="text" id="pickupAddress" required maxlength="90" placeholder="e.g., Block B Dining Hall, Gate 2" />
+                  </div>
+
+                  <div class="form-group form-span-2">
+                    <label for="foodNotes">Storage &amp; Packaging Notes</label>
+                    <textarea id="foodNotes" rows="2" maxlength="180" placeholder="e.g., Packed in food-grade foil containers, kept warm at 65°C."></textarea>
+                  </div>
+
+                  <div class="form-group form-span-2">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="hygieneCheck" required />
+                      <span>I confirm this food is uncontaminated, freshly stored, and safe for human consumption.</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-footer">
+                  <span class="form-feedback" id="donateFeedback" role="alert"></span>
+                  <button type="submit" class="btn btn-primary">Publish Surplus Listing</button>
+                </div>
+              </form>
+
+              <aside class="card info-card">
+                <h3>What Happens Next?</h3>
+                <ol class="timeline-steps">
+                  <li>
+                    <strong>1. Instant Safety Validation</strong>
+                    <span>Your hygiene declaration and shelf-life window are logged for Admin compliance.</span>
+                  </li>
+                  <li>
+                    <strong>2. System Auto-Scoring</strong>
+                    <span>The System calculates urgency tier and scans verified NGOs in your pickup zone.</span>
+                  </li>
+                  <li>
+                    <strong>3. OTP-Verified Pickup</strong>
+                    <span>When an NGO or volunteer claims your post, a 6-character pickup code secures handover.</span>
+                  </li>
+                </ol>
+                <div class="co2-tip">
+                  <strong>Environmental Estimator</strong>
+                  <p>Publishing a 20-meal donation prevents ~50 kg of CO₂e greenhouse gas emissions.</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- User Subtab: My Activity -->
+          <div id="user-tab-activity" class="user-subpanel" hidden>
+            <div class="activity-summary-row" id="userPersonalImpact"></div>
+            <div class="activity-columns">
+              <div class="card">
+                <div class="card-header">
+                  <h3>Claimed Pickups (Receiver View)</h3>
+                  <p>Confirm handover once food is collected to record meals rescued.</p>
+                </div>
+                <div id="claimedList" class="compact-list"></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3>My Posted Donations (Donor View)</h3>
+                  <p>Track status from available to auto-matched and rescued.</p>
+                </div>
+                <div id="donatedList" class="compact-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 2. SYSTEM PANEL ==================== -->
+        <div id="panel-system" class="role-panel" role="tabpanel" hidden>
+          <div class="system-top-grid">
+            <div class="card system-controls-card">
+              <div class="card-header">
+                <h3>Automated Engine Rules &amp; Simulation</h3>
+                <p>Demonstrate how software intelligence reduces spoilage without manual intervention.</p>
+              </div>
+              <div class="toggles-list">
+                <label class="toggle-row">
+                  <span>
+                    <strong>Auto-Prioritize Expiring Food (&lt; 2h)</strong>
+                    <small>Automatically elevates critical meals to top priority</small>
+                  </span>
+                  <input type="checkbox" id="ruleAutoPrioritize" checked />
+                </label>
+                <label class="toggle-row">
+                  <span>
+                    <strong>Smart NGO Zone Matching</strong>
+                    <small>Pairs available surplus with nearest high-capacity NGO</small>
+                  </span>
+                  <input type="checkbox" id="ruleAutoMatch" checked />
+                </label>
+                <label class="toggle-row">
+                  <span>
+                    <strong>Auto-Expire Unsafe Listings (0h)</strong>
+                    <small>Locks expired listings to enforce food safety</small>
+                  </span>
+                  <input type="checkbox" id="ruleAutoExpire" checked />
+                </label>
+              </div>
+
+              <div class="sim-actions">
+                <button type="button" class="btn btn-primary" id="btnRunMatchCycle">
+                  Run Auto-Match Cycle
+                </button>
+                <button type="button" class="btn btn-secondary" id="btnAdvanceClock">
+                  Simulate +1 Hour Tick
+                </button>
+                <button type="button" class="btn btn-ghost" id="btnSimulateBurst">
+                  + Simulate Event Surplus
+                </button>
+              </div>
+            </div>
+
+            <div class="card system-metrics-card">
+              <div class="card-header">
+                <h3>Engine Telemetry</h3>
+                <span class="pill pill-blue" id="simClockBadge">Sim Clock: +0h</span>
+              </div>
+              <div class="telemetry-grid">
+                <div class="telemetry-box">
+                  <span class="t-label">Critical (&lt; 2h)</span>
+                  <strong class="t-value text-danger" id="sysCriticalCount">0</strong>
+                </div>
+                <div class="telemetry-box">
+                  <span class="t-label">Urgent (2–6h)</span>
+                  <strong class="t-value text-warn" id="sysUrgentCount">0</strong>
+                </div>
+                <div class="telemetry-box">
+                  <span class="t-label">Auto-Matched Pairs</span>
+                  <strong class="t-value text-success" id="sysMatchedCount">0</strong>
+                </div>
+                <div class="telemetry-box">
+                  <span class="t-label">Safely Expired</span>
+                  <strong class="t-value" id="sysExpiredCount">0</strong>
+                </div>
+              </div>
+              <div class="algorithm-note">
+                <strong>Matching Heuristic:</strong>
+                <code>Score = Proximity(45%) + Urgency(35%) + CapacityFit(20%)</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="system-bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Smart Match Recommendations</h3>
+                <p>Live pairings computed between active food listings and verified NGOs.</p>
+              </div>
+              <div id="systemMatchQueue" class="match-queue"></div>
+            </div>
+
+            <div class="card log-card">
+              <div class="card-header">
+                <h3>Real-Time System Audit Log</h3>
+                <button type="button" class="btn-link" id="btnClearLogs">Clear Log</button>
+              </div>
+              <div id="systemEventLog" class="system-log" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 3. ADMIN PANEL ==================== -->
+        <div id="panel-admin" class="role-panel" role="tabpanel" hidden>
+          <div class="admin-kpi-grid" id="adminKpiGrid"></div>
+
+          <div class="admin-charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Meals Rescued by Food Category</h3>
+                <p>Distribution of saved and active surplus servings</p>
+              </div>
+              <div id="adminCategoryChart" class="chart-container"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Rescue Pipeline Health</h3>
+                <p>Current lifecycle status across all platform listings</p>
+              </div>
+              <div id="adminPipelineChart" class="chart-container"></div>
+            </div>
+          </div>
+
+          <div class="admin-tables-grid">
+            <div class="card admin-moderation-card">
+              <div class="card-header admin-table-header">
+                <div>
+                  <h3>Food Safety &amp; Listing Moderation</h3>
+                  <p>Approve, flag, or remove listings to uphold community hygiene standards.</p>
+                </div>
+                <div class="admin-toolbar">
+                  <select id="adminStatusFilter" aria-label="Filter moderation queue by status">
+                    <option value="all">All Statuses</option>
+                    <option value="available">Available</option>
+                    <option value="claimed">Claimed</option>
+                    <option value="rescued">Rescued</option>
+                    <option value="flagged">Flagged</option>
+                    <option value="expired">Expired</option>
+                  </select>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv">Export CSV</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnResetDemo">Reset Demo Data</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Food Item &amp; Donor</th>
+                      <th>Zone &amp; Meals</th>
+                      <th>Safety &amp; Freshness</th>
+                      <th>Status</th>
+                      <th>Admin Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminModerationBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card admin-ngo-card">
+              <div class="card-header">
+                <h3>NGO &amp; Shelter Partner Verification</h3>
+                <p>Verified receivers eligible for automated System dispatch.</p>
+              </div>
+              <div id="adminNgoList" class="ngo-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Leftover Food Rescue</strong>
+        <p>College Project Demonstration — Reducing food waste through User engagement, System automation, and Admin governance.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Built with Semantic HTML5, CSS3 &amp; Vanilla JS</span>
+        <button type="button" class="btn-link" id="footerResetBtn">Reset Demo State</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail / Claim Modal -->
+  <div class="modal-backdrop" id="appModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">Listing Details</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
